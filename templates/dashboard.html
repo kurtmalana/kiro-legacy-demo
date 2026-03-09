@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h2>Dashboard</h2>
+<div class="row mb-4">
+  <div class="col-md-3"><div class="card text-center p-3"><h3>{{ stats.pending_orders }}</h3><small>Pending Orders</small></div></div>
+  <div class="col-md-3"><div class="card text-center p-3"><h3>{{ stats.in_progress }}</h3><small>In Progress</small></div></div>
+  <div class="col-md-3"><div class="card text-center p-3"><h3>{{ stats.low_stock }}</h3><small>Low Stock Items</small></div></div>
+  <div class="col-md-3"><div class="card text-center p-3"><h3>{{ stats.completed_today }}</h3><small>Completed Today</small></div></div>
+</div>
+{% if my_orders %}
+<h4>My Assigned Orders</h4>
+<table class="table">
+  <thead><tr><th>Ref</th><th>Priority</th><th>Created</th><th></th></tr></thead>
+  <tbody>
+    {% for o in my_orders %}
+    <tr>
+      <td>{{ o.order_ref }}</td><td>{{ o.priority }}</td><td>{{ o.created_at }}</td>
+      <td><a href="{{ url_for('pick_order', order_id=o.id) }}" class="btn btn-sm btn-success">Pick</a></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+<h4>Recent Activity</h4>
+<table class="table table-sm">
+  <thead><tr><th>Time</th><th>User</th><th>Action</th><th>Details</th></tr></thead>
+  <tbody>
+    {% for a in activity %}
+    <tr><td>{{ a.ts }}</td><td>{{ a.username }}</td><td>{{ a.action }}</td><td>{{ a.details or '' }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

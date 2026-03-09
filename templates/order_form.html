@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Create Order</h2>
+<form method="POST" id="orderForm">
+  <div class="mb-3">
+    <label class="form-label">Order Reference</label>
+    <input type="text" name="order_ref" class="form-control" required placeholder="e.g. ORD-2026-001">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Priority (0=normal, 1=high, 2=urgent)</label>
+    <input type="number" name="priority" class="form-control" value="0" min="0" max="2">
+  </div>
+  <h5>Items</h5>
+  <div id="lineItems"></div>
+  <button type="button" class="btn btn-sm btn-outline-secondary mb-3" onclick="addLine()">+ Add Item</button>
+  <input type="hidden" name="items_json" id="itemsJson">
+  <div><button type="submit" class="btn btn-primary">Create Order</button></div>
+</form>
+{% block scripts %}
+<script>
+let lines = [];
+function addLine() {
+  const i = lines.length;
+  const div = document.createElement('div');
+  div.className = 'row mb-2';
+  div.innerHTML = `
+    <div class="col"><select class="form-select sku-select">
+      {% for p in products %}<option value="{{ p.sku }}">{{ p.sku }} - {{ p.name }}</option>{% endfor %}
+    </select></div>
+    <div class="col-3"><input type="number" class="form-control qty-input" value="1" min="1" placeholder="Qty"></div>`;
+  document.getElementById('lineItems').appendChild(div);
+  lines.push({});
+}
+document.getElementById('orderForm').addEventListener('submit', function(e) {
+  const items = [];
+  document.querySelectorAll('#lineItems .row').forEach(row => {
+    items.push({ sku: row.querySelector('.sku-select').value, qty: parseInt(row.querySelector('.qty-input').value) });
+  });
+  document.getElementById('itemsJson').value = JSON.stringify(items);
+});
+addLine();
+</script>
+{% endblock %}
+{% endblock %}

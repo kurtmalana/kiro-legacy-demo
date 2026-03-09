@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Order {{ order.order_ref }}</h2>
+<p>Status: <strong>{{ order.status }}</strong> | Priority: {{ order.priority }} | Created: {{ order.created_at }}</p>
+{% if order.status == 'pending' and session.role == 'manager' %}
+<form method="POST" action="{{ url_for('assign_order', order_id=order.id) }}" class="mb-3">
+  <div class="input-group" style="max-width:400px">
+    <select name="picker_id" class="form-select"><option value="">Assign picker...</option></select>
+    <button class="btn btn-primary">Assign</button>
+  </div>
+</form>
+{% endif %}
+<table class="table">
+  <thead><tr><th>SKU</th><th>Product</th><th>Location</th><th>Requested</th><th>Picked</th><th>Status</th></tr></thead>
+  <tbody>
+    {% for l in lines %}
+    <tr>
+      <td>{{ l.sku }}</td><td>{{ l.name }}</td><td>{{ l.zone }}-{{ l.aisle }}-{{ l.shelf }}</td>
+      <td>{{ l.qty_requested }}</td><td>{{ l.qty_picked }}</td>
+      <td><span class="badge bg-{{ 'success' if l.pick_status == 'complete' else 'secondary' }}">{{ l.pick_status }}</span></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

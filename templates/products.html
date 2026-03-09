@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3">
+  <h2>Products</h2>
+  {% if session.role == 'manager' %}
+  <a href="{{ url_for('create_product') }}" class="btn btn-primary">Add Product</a>
+  {% endif %}
+</div>
+<table class="table">
+  <thead><tr><th>SKU</th><th>Name</th><th>Category</th><th>Location</th><th>Weight</th><th>Reorder Pt</th></tr></thead>
+  <tbody>
+    {% for p in products %}
+    <tr><td>{{ p.sku }}</td><td>{{ p.name }}</td><td>{{ p.category }}</td><td>{{ p.zone }}-{{ p.aisle }}-{{ p.shelf }}</td><td>{{ p.unit_weight }} kg</td><td>{{ p.reorder_point }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

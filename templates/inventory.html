@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Inventory</h2>
+{% if session.role == 'manager' %}
+<div class="card mb-3 p-3">
+  <h5>Receive Stock</h5>
+  <form method="POST" action="{{ url_for('receive_stock') }}" class="row g-2">
+    <div class="col"><input type="text" name="sku" class="form-control" placeholder="SKU" required></div>
+    <div class="col-3"><input type="number" name="quantity" class="form-control" placeholder="Qty" required min="1"></div>
+    <div class="col-auto"><button class="btn btn-primary">Receive</button></div>
+  </form>
+</div>
+{% endif %}
+<table class="table">
+  <thead><tr><th>SKU</th><th>Product</th><th>Location</th><th>Qty</th><th>Reorder Pt</th><th>Last Counted</th><th></th></tr></thead>
+  <tbody>
+    {% for i in items %}
+    <tr class="{{ 'table-danger' if i.quantity <= i.reorder_point }}">
+      <td>{{ i.sku }}</td><td>{{ i.name }}</td><td>{{ i.zone }}-{{ i.aisle }}-{{ i.shelf }}</td>
+      <td>{{ i.quantity }}</td><td>{{ i.reorder_point }}</td><td>{{ i.last_counted or 'Never' }}</td>
+      <td>
+        <form method="POST" action="{{ url_for('cycle_count') }}" class="d-flex gap-1">
+          <input type="hidden" name="sku" value="{{ i.sku }}">
+          <input type="number" name="actual_quantity" class="form-control form-control-sm" style="width:80px" min="0" placeholder="Count">
+          <button class="btn btn-sm btn-outline-secondary">Count</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

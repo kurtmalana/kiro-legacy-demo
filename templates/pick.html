@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Picking: {{ order.order_ref }}</h2>
+<p class="text-muted">Remaining weight: {{ "%.1f"|format(total_weight) }} kg</p>
+<table class="table">
+  <thead><tr><th>Location</th><th>SKU</th><th>Product</th><th>Need</th><th>Picked</th><th></th></tr></thead>
+  <tbody>
+    {% for l in lines %}
+    <tr class="{{ 'table-success' if l.pick_status == 'complete' }}">
+      <td><strong>{{ l.zone }}-{{ l.aisle }}-{{ l.shelf }}</strong></td>
+      <td>{{ l.sku }}</td><td>{{ l.name }}</td>
+      <td>{{ l.qty_requested }}</td><td>{{ l.qty_picked }}</td>
+      <td>
+        {% if l.pick_status != 'complete' %}
+        <form method="POST" class="d-flex gap-1">
+          <input type="hidden" name="line_id" value="{{ l.id }}">
+          <input type="number" name="qty_picked" class="form-control form-control-sm" style="width:80px" value="{{ l.qty_requested }}" min="0" max="{{ l.qty_requested }}">
+          <button class="btn btn-sm btn-success">✓</button>
+        </form>
+        {% else %}✅{% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

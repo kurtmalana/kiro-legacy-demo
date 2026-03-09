@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3">
+  <h2>Orders</h2>
+  {% if session.role == 'manager' %}
+  <a href="{{ url_for('create_order') }}" class="btn btn-primary">New Order</a>
+  {% endif %}
+</div>
+<div class="btn-group mb-3">
+  {% for s in ['all','pending','in_progress','completed'] %}
+  <a href="?status={{ s }}" class="btn btn-outline-secondary {{ 'active' if current_filter == s }}">{{ s|replace('_',' ')|title }}</a>
+  {% endfor %}
+</div>
+<table class="table">
+  <thead><tr><th>Ref</th><th>Status</th><th>Priority</th><th>Picker</th><th>Created</th><th></th></tr></thead>
+  <tbody>
+    {% for o in orders %}
+    <tr>
+      <td>{{ o.order_ref }}</td><td><span class="badge bg-{{ 'warning' if o.status == 'pending' else 'info' if o.status == 'in_progress' else 'success' }}">{{ o.status }}</span></td>
+      <td>{{ o.priority }}</td><td>{{ o.picker_name or '—' }}</td><td>{{ o.created_at }}</td>
+      <td><a href="{{ url_for('view_order', order_id=o.id) }}" class="btn btn-sm btn-outline-primary">View</a></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
