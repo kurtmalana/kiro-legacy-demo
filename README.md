@@ -13,6 +13,7 @@ Default admin login: `admin` / `admin`
 
 ## Notes
 
-- Built by the ops team in 2023
-- Original author left the company
+- Built during the warehouse migration, summer 2023
+- Author: Bob (bob@ops)
 - "It works, don't touch it"
+- Ask Bob if changes are needed
